@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub | Learn Smarter</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f7fc;color:#26334a}
+header{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000010}
+.logo{font-size:25px;font-weight:bold;color:#2463eb;cursor:pointer}
+nav a{text-decoration:none;color:#26334a;margin-left:20px;font-weight:bold;cursor:pointer}
+.hero{background:#2463eb;color:white;padding:60px 8%;text-align:center}
+.hero h1{font-size:40px;margin-bottom:15px}
+.hero p{margin-bottom:22px}
+.search{padding:13px;width:90%;max-width:450px;border:0;border-radius:8px;font-size:16px}
+.container{padding:40px 8%}
+.section-title{margin-bottom:22px;font-size:28px}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.subject-card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 12px #00000010;cursor:pointer;transition:.2s}
+.subject-card:hover{transform:translateY(-5px)}
+.subject-card h3{color:#2463eb;margin:12px 0}
+.subject-icon{font-size:35px}
+button{background:#2463eb;color:white;border:0;padding:11px 18px;border-radius:7px;cursor:pointer;margin-top:12px}
+button:hover{background:#1749b8}
+.page{background:white;padding:30px;border-radius:12px;box-shadow:0 3px 12px #00000010}
+.back{color:#2463eb;cursor:pointer;display:inline-block;margin-bottom:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}
+.tabs button{background:#e8eefc;color:#2463eb}
+.tabs button.active{background:#2463eb;color:white}
+.lesson p{line-height:1.8;margin:15px 0}
+.question{background:#f4f7fc;padding:18px;margin:15px 0;border-radius:8px}
+.question label{display:block;margin:12px 0;cursor:pointer}
+input[type=text],textarea,select{width:100%;padding:12px;border:1px solid #ccd4e2;border-radius:7px;margin:10px 0;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+input[type=radio]{margin-right:8px}
+.result{margin-top:20px;padding:18px;background:#e8f5e9;border-radius:8px;font-weight:bold;line-height:1.8}
+.wrong{background:#fff0f0;border-left:4px solid #e04444;padding:12px;margin-top:12px;border-radius:5px}
+.correct{color:#168344;font-weight:bold;margin-top:10px}
+.muted{color:#68758b;margin-top:8px}
+.form-box{background:#f4f7fc;padding:20px;border-radius:10px;margin-top:20px}
+footer{background:#17243b;color:white;text-align:center;padding:25px;margin-top:50px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.header-actions button{margin:0}
+.avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;background:#e8eefc;border:3px solid #2463eb}.profile-identity{display:flex;align-items:center;gap:14px}.settings-card{max-width:700px;margin:35px auto}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #e2e8f0}.settings-row button{margin:0}.player-turn{border:2px solid #2463eb;background:#eef4ff;padding:18px;border-radius:10px;margin:15px 0}.timer{font-size:30px;font-weight:bold;color:#d94343}.versus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.score-card{background:#f4f7fc;padding:18px;border-radius:10px;text-align:center}
+body.dark{background:#111827;color:#e5e7eb}body.dark header,body.dark .page,body.dark .profile-panel,body.dark .subject-card,body.dark .form-box,body.dark .settings-card{background:#1f2937;color:#e5e7eb}body.dark nav a{color:#e5e7eb}body.dark .question,body.dark .profile-stats span,body.dark .score-card{background:#273449;color:#e5e7eb}body.dark input,body.dark textarea,body.dark select{background:#111827;color:#e5e7eb;border-color:#4b5563}body.dark .muted{color:#aab5c5}body.dark .tabs button{background:#374151;color:#bfdbfe}body.dark .player-turn{background:#1e3a5f}body.dark .settings-row{border-color:#374151}
+@media(max-width:600px){header{padding:15px 5%}nav a{margin-left:8px;font-size:14px}.hero h1{font-size:30px}.container{padding:30px 5%}.page{padding:20px}}
+
+.profile-panel{background:white;padding:24px;border-radius:12px;margin-bottom:28px;box-shadow:0 3px 12px #00000010}
+.profile-top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}
+.rank-name{font-size:25px;color:#2463eb;font-weight:bold;margin:8px 0}
+.progress-track{height:12px;background:#e8eefc;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:#2463eb;border-radius:20px}
+.profile-stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:15px}
+.profile-stats span{background:#f4f7fc;padding:10px 14px;border-radius:8px}
+.subject-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.subject-actions button{margin-top:0}
+button.secondary{background:#68758b}button.danger{background:#d94343}button.small{padding:8px 12px;font-size:13px}
+.edit-box{background:#fff8e8;padding:20px;border-radius:10px;margin-top:20px}
+.cosmetic-list{margin-top:12px;color:#526078;line-height:1.7}
+.rank-details{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:16px}.rank-details summary{cursor:pointer;font-weight:800;color:var(--brand)}.rank-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin-top:14px}.rank-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--canvas)}.rank-item.current{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}body.dark .rank-details{background:#1f2937;border-color:#374151}body.dark .rank-item{background:#273449;border-color:#46536a;color:#edf2fb}
+
+
+/* StudyHub professional refresh */
+:root{--brand:#3157d5;--brand-dark:#223fa8;--ink:#17233b;--muted:#66738a;--surface:#fff;--canvas:#f3f6fc;--line:#e4e9f2;--accent:#eaf0ff}
+body{background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{position:sticky;top:0;z-index:20;padding:14px clamp(18px,6vw,88px);background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 5px 22px #17233b0a}
+.logo{font-size:27px;letter-spacing:-1.2px;color:var(--brand);font-weight:850}
+.header-actions{gap:12px}nav a{font-size:14px;color:#40506b;padding:9px 10px;border-radius:9px}nav a:hover{background:var(--accent);color:var(--brand)}
+button{background:var(--brand);border-radius:10px;padding:11px 17px;font-weight:700;transition:transform .16s,background .16s,box-shadow .16s;box-shadow:0 4px 10px #3157d51c}
+button:hover{background:var(--brand-dark);transform:translateY(-1px)}button.secondary{background:#e9eef8;color:#35445f;box-shadow:none}button.danger{background:#fff0f0;color:#c13a43;box-shadow:none}
+.hero{background:radial-gradient(circle at 80% 15%,#6385f0 0,transparent 30%),linear-gradient(125deg,#182b63,#3157d5 62%,#4d72e7);padding:76px 8% 70px;text-align:left;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff30;border-radius:50%;right:7%;top:-130px;box-shadow:0 0 0 35px #ffffff0a,0 0 0 75px #ffffff08}
+.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-1.8px;max-width:720px;line-height:1.08;margin-bottom:16px}.hero p{font-size:17px;color:#e4eaff;max-width:620px;margin-bottom:26px}.search{border-radius:12px;max-width:520px;padding:15px 17px;box-shadow:0 8px 24px #10245b35;position:relative;z-index:1}
+.container{padding:38px clamp(18px,6vw,88px)}.section-title{font-size:26px;letter-spacing:-.5px;margin:26px 0 18px}
+.subject-grid{grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:17px}.subject-card{border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #17233b08;transition:transform .18s,box-shadow .18s,border-color .18s}.subject-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #17233b12;border-color:#c8d5ff}.subject-card h3{font-size:18px;color:var(--ink);margin:12px 0 5px}.subject-card p{color:var(--muted);font-size:14px;min-height:42px}.subject-icon{width:52px;height:52px;display:grid;place-items:center;background:#eef2ff;border-radius:14px;font-size:29px}
+.profile-panel,.page,.form-box,.settings-card{border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 24px #17233b08}.profile-panel{padding:25px}.page{padding:30px}.form-box{background:#fff;padding:25px}.profile-stats span{border:1px solid var(--line);background:#f7f9fd}.rank-name{color:var(--brand)}
+input[type=text],input[type=file],textarea,select{border:1px solid #d6deeb;border-radius:10px;padding:13px;background:#fff}input:focus,textarea:focus,select:focus{outline:3px solid #3157d51c;border-color:#7894ee}
+.tabs button{border-radius:10px}.question{border:1px solid var(--line);border-radius:12px;background:#f8faff}.result{border:1px solid #cce9d5;border-radius:12px}.muted{color:var(--muted)}footer{margin-top:55px;background:#14213d;padding:28px}
+.upload-panel{background:linear-gradient(135deg,#f8faff,#edf2ff);border:1px solid #dbe4ff;border-radius:17px;padding:25px;margin:26px 0}.upload-drop{border:2px dashed #a9b9e9;border-radius:14px;padding:26px;text-align:center;background:#fff}.upload-drop input{max-width:100%}.file-status{padding:12px;border-radius:10px;background:#edf2ff;color:#2946a6;margin-top:12px}.file-quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+body.dark{--canvas:#111827;--ink:#edf2fb;--muted:#aab5c5;--surface:#1f2937;--line:#374151;background:#111827;color:#edf2fb}body.dark header{background:rgba(31,41,55,.95);border-color:#374151}body.dark .subject-card,body.dark .profile-panel,body.dark .page,body.dark .form-box,body.dark .settings-card{background:#1f2937;border-color:#374151}body.dark .subject-card h3{color:#edf2fb}body.dark .subject-card p{color:#aab5c5}body.dark .subject-icon,body.dark .upload-panel{background:#273449}body.dark .upload-drop{background:#1f2937;border-color:#53658a}body.dark input,body.dark textarea,body.dark select{background:#111827;color:#edf2fb;border-color:#4b5563}body.dark .question,body.dark .score-card{background:#273449;border-color:#374151}body.dark .profile-stats span{background:#273449;border-color:#374151}body.dark .file-status{background:#273449;color:#cbd8ff}body.dark .result{background:#18352b!important;border-color:#286447!important;color:#e8fff2!important}body.dark .result h2,body.dark .result p{color:#e8fff2!important}body.dark .wrong{background:#44252b!important;border-left-color:#ff7777!important;color:#ffe7e7!important}body.dark .wrong p,body.dark .wrong b{color:#ffe7e7!important}body.dark .question{color:#edf2fb}body.dark .question h3,body.dark .question label,body.dark .question p{color:#edf2fb}body.dark .correct{color:#7ee2a8!important}body.dark #uploadedQuizResult,body.dark #quizResult{color:#edf2fb}body.dark #uploadedQuizResult h2,body.dark #quizResult h2{color:#edf2fb}
+@media(max-width:650px){header{align-items:flex-start;gap:10px;flex-direction:column}.header-actions{width:100%;justify-content:space-between}.hero{padding:55px 6%}.hero:after{right:-180px}.profile-top{align-items:flex-start}.container{padding:26px 5%}.page{padding:20px}}
+
+
+.auth-wrap{min-height:72vh;display:flex;align-items:center;justify-content:center;padding:34px 18px;background:var(--canvas)}
+.auth-card{width:100%;max-width:460px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 12px 35px #17233b12}
+.auth-card h1{margin-bottom:8px;color:var(--ink)}.auth-card p{color:var(--muted);margin-bottom:18px}
+.auth-card label{display:block;font-weight:700;margin-top:13px}.auth-card input{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;margin:7px 0;font-size:15px;background:var(--surface);color:var(--ink)}
+.auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.auth-message{margin-top:14px;padding:12px;border-radius:9px;background:var(--accent);color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.auth-account{padding:14px;background:var(--canvas);border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow-wrap:anywhere}
+
+
+.auth-only{min-height:100vh;background:linear-gradient(135deg,#eef2ff,#f7f9fd)}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.auth-card{max-width:430px}
+.auth-card .logo{margin-bottom:26px}
+.auth-card h1{font-size:30px;letter-spacing:-.8px}
+.auth-card .auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.auth-card .auth-actions button{flex:1}
+.auth-card button:disabled{opacity:.65;cursor:wait;transform:none}
+
+</style>
+</head>
+
+<body>
+
+<header id="siteHeader" hidden>
+    <div class="logo" onclick="showHome()">StudyHub<span style="color:#17233b">.</span></div>
+    <div class="header-actions">
+        <nav><a onclick="showHome()">Home</a><a onclick="showHome();setTimeout(()=>document.getElementById('subjectGrid')?.scrollIntoView({behavior:'smooth'}),50)">Subjects</a><a onclick="showFileStudio()">Upload & Study</a></nav>
+        <button class="secondary" onclick="showDuelSetup()">⚔️ Local 1V1</button>
+        <button onclick="showOnlineDuel()">🌐 Online 1V1</button>
+        <button onclick="showSettings()">⚙️ Settings</button>
+    </div>
+</header>
+
+<main id="app"></main>
+
+<footer id="siteFooter" hidden>
+    <p>© 2026 StudyHub. Learn something new every day.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Each question contains:
+// Question, Option A, Option B, Option C, Option D, Correct answer index.
+
+function makeQuestions(rows) {
+    return rows.map(r => ({
+        q: r[0],
+        options: r.slice(1,5),
+        answer: r[5]
+    }));
+}
+
+const defaultSubjects = [
+{
+    name:"Mathematics",icon:"📐",
+    description:"Learn numbers, equations, and problem-solving.",
+    lesson:"Polynomials are algebraic expressions made up of variables, coefficients, and exponents. For example, 3x² + 5x + 2 is a polynomial. You can add and subtract polynomials by combining like terms.",
+    questions:makeQuestions([
+        ["What is the degree of 4x³ + 2x² + 5?","1","2","3","4",2],
+        ["What is 3x + 5x?","8x","15x","8x²","2x",0],
+        ["Which is a polynomial?","2/x","3x² + 2x + 1","√x","1/x²",1],
+        ["What is the coefficient of 7x?","7","x","1","0",0],
+        ["What is x² multiplied by x?","x²","x³","x⁴","2x",1],
+        ["What is 5 + 3?","2","8","15","53",1],
+        ["What is the constant in 4x + 9?","4","x","9","13",2],
+        ["What is 2x × 3?","5x","6x","6x²","2x",1],
+        ["What is the degree of 8x⁴?","2","3","4","8",2],
+        ["Which is a like term of 5x²?","3x","7x²","4x³","9",1]
+    ])
+},
+{
+    name:"Physics",icon:"⚡",
+    description:"Understand motion, energy, and electricity.",
+    lesson:"Physics is the study of matter, energy, motion, and forces. Speed measures how fast an object moves. Its formula is Speed = Distance ÷ Time. Force can change the motion of an object.",
+    questions:makeQuestions([
+        ["What is the formula for speed?","Distance × Time","Distance ÷ Time","Time ÷ Distance","Mass × Acceleration",1],
+        ["What is the SI unit of force?","Joule","Watt","Newton","Meter",2],
+        ["What is the SI unit of energy?","Joule","Newton","Ampere","Volt",0],
+        ["Which force pulls objects toward Earth?","Friction","Gravity","Magnetism","Tension",1],
+        ["What is the unit of electric current?","Volt","Ohm","Ampere","Watt",2],
+        ["What instrument measures temperature?","Thermometer","Barometer","Ammeter","Ruler",0],
+        ["What is the unit of power?","Joule","Watt","Newton","Meter",1],
+        ["What is acceleration?","Change in velocity over time","Distance only","Mass only","Force only",0],
+        ["What is the SI unit of mass?","Liter","Meter","Kilogram","Second",2],
+        ["Which law states that every action has an equal and opposite reaction?","First law","Second law","Third law","Law of gravity",2]
+    ])
+},
+{
+    name:"Biology",icon:"🧬",
+    description:"Explore living organisms and their systems.",
+    lesson:"Biology is the scientific study of living organisms. The cell is the basic structural and functional unit of life. Plant cells have a cell wall and chloroplasts, while animal cells do not.",
+    questions:makeQuestions([
+        ["What is the basic unit of life?","Atom","Organ","Cell","Tissue",2],
+        ["Which organelle produces energy for the cell?","Nucleus","Mitochondria","Cell wall","Ribosome",1],
+        ["Which structure is found in plant cells?","Chloroplast","Bone","Blood","Nerve",0],
+        ["What carries genetic information?","DNA","Water","Glucose","Protein only",0],
+        ["Which organ pumps blood?","Lungs","Brain","Heart","Kidney",2],
+        ["What process do plants use to make food?","Respiration","Photosynthesis","Digestion","Fermentation",1],
+        ["Which gas do plants absorb during photosynthesis?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2],
+        ["What is the largest organ of the human body?","Heart","Skin","Liver","Brain",1],
+        ["Which system helps the body breathe?","Digestive","Respiratory","Nervous","Skeletal",1],
+        ["What is the control center of a cell?","Nucleus","Cell membrane","Cytoplasm","Vacuole",0]
+    ])
+},
+{
+    name:"Chemistry",icon:"🧪",
+    description:"Study elements, compounds, and reactions.",
+    lesson:"Chemistry is the study of matter and how substances interact. An atom is the smallest unit of an element that retains its chemical properties. Atoms contain protons, neutrons, and electrons.",
+    questions:makeQuestions([
+        ["What is the smallest unit of an element?","Cell","Atom","Molecule","Compound",1],
+        ["What charge does an electron have?","Positive","Negative","Neutral","No charge",1],
+        ["What is the chemical symbol for oxygen?","Ox","O","Og","On",1],
+        ["What is the chemical formula of water?","CO₂","O₂","H₂O","NaCl",2],
+        ["What particle has a positive charge?","Electron","Proton","Neutron","Photon",1],
+        ["What is the pH of a neutral solution?","0","5","7","14",2],
+        ["What is the chemical symbol for gold?","Ag","Au","Gd","Go",1],
+        ["Which state of matter has a fixed volume but no fixed shape?","Solid","Liquid","Gas","Plasma",1],
+        ["What is table salt commonly called?","Sodium chloride","Carbon dioxide","Hydrogen","Calcium",0],
+        ["What is the center of an atom called?","Electron cloud","Nucleus","Shell","Bond",1]
+    ])
+},
+{
+    name:"Programming",icon:"💻",
+    description:"Learn coding and create your own programs.",
+    lesson:"Programming is the process of writing instructions that a computer can follow. C is a programming language used in many applications. The printf() function displays output, while scanf() accepts input.",
+    questions:makeQuestions([
+        ["Which language is used in this example?","HTML","C","CSS","SQL",1],
+        ["Which function displays output in C?","scanf()","main()","printf()","input()",2],
+        ["Which symbol ends a C statement?"," . ",",",":",";",3],
+        ["Which data type stores whole numbers?","int","float","char","double",0],
+        ["Which data type stores a single character?","int","char","float","void",1],
+        ["What does #include do?","Adds a library header","Prints text","Ends a program","Creates a loop",0],
+        ["Which operator means addition?","-","+","*","/",1],
+        ["Which loop checks a condition before running?","while","do-while only after running","switch","return",0],
+        ["What is the entry point of a C program?","printf()","scanf()","main()","include()",2],
+        ["Which function reads formatted input in C?","printf()","scanf()","return()","start()",1]
+    ])
+},
+{
+    name:"English",icon:"📚",
+    description:"Improve grammar, reading, and writing skills.",
+    lesson:"English helps us communicate ideas through speaking and writing. A noun names a person, place, thing, or idea. A verb expresses an action or state of being.",
+    questions:makeQuestions([
+        ["Which word is a noun?","Run","Beautiful","School","Quickly",2],
+        ["Which word is a verb?","Jump","Table","Blue","Happy",0],
+        ["What does a noun name?","An action","A person, place, thing, or idea","A description","A sound",1],
+        ["Which word is an adjective?","Quickly","Run","Beautiful","Jump",2],
+        ["What is the plural of child?","Childs","Children","Childes","Childrens",1],
+        ["Which sentence is correct?","She go to school.","She goes to school.","She going school.","She gone school.",1],
+        ["What punctuation ends a question?","Period","Comma","Question mark","Colon",2],
+        ["Which is a pronoun?","Maria","They","House","Running",1],
+        ["What is the opposite of difficult?","Hard","Easy","Heavy","Long",1],
+        ["Which word is an adverb?","Slowly","Blue","Chair","Student",0]
+    ])
+}
+];
+
+let subjects = [];
+let currentSubject = 0;
+let currentTab = "lesson";
+let quizQuestions = [];
+let quizSubmitted = false;
+let editingSubjectIndex = null;
+let duelState = null;
+let duelTimer = null;
+let duelDraft = null;
+let uploadedStudyText = "";
+let uploadedStudyName = "";
+let uploadedStudyFiles = [];
+let fileQuizQuestions = [];
+let fileQuizSource = "";
+
+const DEFAULT_NAMES = defaultSubjects.map(s => s.name.toLowerCase());
+const RANKS = [
+    {name:"Warrior", points:0}, {name:"Elite", points:100},
+    {name:"Master", points:300}, {name:"Grandmaster", points:600},
+    {name:"Epic", points:1000}, {name:"Legend", points:1600},
+    {name:"Mythic", points:2400}, {name:"Mythical Honor", points:3500},
+    {name:"Mythical Glory", points:5000}, {name:"Mythical Immortal", points:7000}
+];
+let profile = {rp:0, xp:0, history:{}, subjectLevels:{}, quizzes:0, correct:0, wrong:0, username:"Student", avatar:"", darkMode:false};
+
+function loadProfile(){
+    try {
+        const saved = JSON.parse(localStorage.getItem("studyHubProfile"));
+        if(saved && typeof saved === "object") profile = {...profile, ...saved, history:saved.history || {}, subjectLevels:saved.subjectLevels || {}};
+        document.body.classList.toggle("dark", !!profile.darkMode);
+    } catch(e) { console.log("Profile data could not be loaded."); }
+}
+function saveProfile(){localStorage.setItem("studyHubProfile", JSON.stringify(profile));}
+function getRank(){let rank=RANKS[0]; for(const r of RANKS){if(profile.rp>=r.points) rank=r;} return rank;}
+function getNextRank(){const i=RANKS.findIndex(r=>r.name===getRank().name); return RANKS[i+1] || null;}
+function getLevel(){return Math.floor(profile.xp/100)+1;}
+function profileHTML(){
+    const rank=getRank(), next=getNextRank();
+    const progress=next ? Math.max(0,Math.min(100,((profile.rp-rank.points)/(next.points-rank.points))*100)) : 100;
+    const xpProgress=profile.xp%100;
+    const cosmetics=[];
+    if(getLevel()>=2) cosmetics.push("Level 2 Badge");
+    if(getLevel()>=5) cosmetics.push("Level 5 Profile Frame");
+    if(getLevel()>=10) cosmetics.push("Level 10 Title");
+    if(getLevel()>=15) cosmetics.push("Level 15 Avatar");
+    if(getLevel()>=20) cosmetics.push("Level 20 Profile Frame");
+    const rankRows=RANKS.map(r=>`<div class="rank-item ${r.name===rank.name?'current':''}"><span>${r.name}${r.name===rank.name?' ✓':''}</span><b>${r.points.toLocaleString()} RP</b></div>`).join('');
+    return `<section class="profile-panel">
+        <div class="profile-top"><div class="profile-identity"><img class="avatar" src="${profile.avatar || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2268%22 height=%2268%22 viewBox=%220 0 68 68%22%3E%3Crect width=%2268%22 height=%2268%22 rx=%2234%22 fill=%22%23dbeafe%22/%3E%3Ctext x=%2234%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2236%22%3E👤%3C/text%3E%3C/svg%3E'}" alt="Profile picture"><div><p class="muted">PLAYER PROFILE</p><h2>${escapeHTML(profile.username || 'Student')}</h2><div class="rank-name">🏆 ${rank.name}</div><p>${profile.rp.toLocaleString()} Rank Points (RP)</p></div></div>
+        <div><h3>Level ${getLevel()}</h3><p>${profile.xp} XP total</p><div class="progress-track" style="width:220px"><div class="progress-fill" style="width:${xpProgress}%"></div></div><small>${xpProgress}/100 XP to next level</small></div></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+        <p class="muted">${next ? `${(next.points-profile.rp).toLocaleString()} RP to ${next.name}` : "Highest rank reached: Mythical Immortal. You can keep earning RP."}</p>
+        <div class="profile-stats"><span>Quizzes: ${profile.quizzes}</span><span>Correct: ${profile.correct}</span><span>Wrong: ${profile.wrong}</span></div>
+        <details class="rank-details"><summary>View all ranks and RP requirements</summary><p class="muted">Your current rank is highlighted. ${next?`You need ${(next.points-profile.rp).toLocaleString()} more RP for ${next.name}.`:'You have reached the highest rank.'}</p><div class="rank-list">${rankRows}</div></details>
+        <div class="cosmetic-list"><b>Cosmetic rewards:</b> ${cosmetics.length ? cosmetics.join(" • ") : "Reach Level 2 to unlock your first cosmetic."}<br><small>Cosmetics are visual rewards only. They do not affect quiz scores.</small></div>
+    </section>`;
+}
+function applyQuizScoring(score,total,rpPerAnswer){
+    const wrong=Math.max(0,total-score);
+    const rpChange=score===0 ? -20 : score*rpPerAnswer-wrong*rpPerAnswer;
+    const xpChange=score*5;
+    profile.quizzes=(profile.quizzes||0)+1;
+    profile.correct=(profile.correct||0)+score;
+    profile.wrong=(profile.wrong||0)+wrong;
+    const oldRank=getRank().name;
+    const oldRP=Number(profile.rp)||0;
+    profile.rp=Math.max(0,oldRP+rpChange);
+    profile.xp=(Number(profile.xp)||0)+xpChange;
+    saveProfile();
+    return {wrong,actualRP:profile.rp-oldRP,earnedXP:xpChange,oldRank,newRank:getRank().name};
+}
+function awardRP(amount){profile.rp=Math.max(0,profile.rp+amount);saveProfile();}
+function awardXP(amount){profile.xp+=amount;saveProfile();}
+function questionKey(q){return JSON.stringify([q.q,q.options,q.answer]);}
+function saveData(){localStorage.setItem("studyHubData",JSON.stringify(subjects));}
+function loadData(){
+    const saved=localStorage.getItem("studyHubData");
+    if(saved){try{const parsed=JSON.parse(saved);if(Array.isArray(parsed)){subjects=parsed;subjects.forEach(s=>{if(!Array.isArray(s.questions))s.questions=[];if(!DEFAULT_NAMES.includes((s.name||"").toLowerCase()))s.custom=true;});return;}}catch(e){console.log("Saved data could not be loaded.");}}
+    subjects=defaultSubjects.map(s=>({...s,custom:false}));saveData();
+}
+function shuffle(array){const result=[...array];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+
+function showHome(){
+    stopOnlinePolling();
+    const app=document.getElementById("app");
+    app.innerHTML=`<section class="hero"><h1>Learn with focus. Improve with every quiz.</h1><p>Study your subjects, build your skills, and challenge a friend. Your learning progress stays on this device.</p><input class="search" id="search" type="text" placeholder="Search your subjects..." oninput="searchSubjects()"></section>
+    <section class="container">${profileHTML()}
+    <div class="subject-actions"><button onclick="showSettings()">Edit Profile</button><button class="secondary" onclick="showDuelSetup()">⚔️ Local 1V1</button><button onclick="showOnlineDuel()">🌐 Online 1V1</button><button class="secondary" onclick="showFileStudio()">📄 Generate Quiz from File</button></div>
+    <h2 class="section-title">Your learning subjects</h2><div class="subject-grid" id="subjectGrid"></div>
+    <div class="upload-panel"><h2>Have a module or reviewer?</h2><p class="muted">Upload a PDF, Word document, or text file and turn its content into a practice quiz.</p><button onclick="showFileStudio()">Open Upload & Study →</button></div>
+    <div class="form-box"><h2>Customize Subjects</h2><p class="muted">Add your own subject or manage the custom subjects you created. Default subjects cannot be edited or removed.</p>
+    <form id="subjectForm"><input type="text" id="subjectName" placeholder="Subject name" required><input type="text" id="subjectIcon" placeholder="Subject icon or emoji, e.g. 🎨"><input type="text" id="subjectDescription" placeholder="Short subject description" required><textarea id="subjectLesson" placeholder="Write your lesson content here..." required></textarea><button type="submit">Add Subject</button></form><div id="subjectMessage"></div><div id="editSubjectBox"></div></div></section>`;
+    displaySubjects(subjects);
+    document.getElementById("subjectForm").onsubmit=function(event){event.preventDefault();
+        const name=document.getElementById("subjectName").value.trim();
+        if(subjects.some(s=>s.name.toLowerCase()===name.toLowerCase())){document.getElementById("subjectMessage").innerHTML='<p class="muted">A subject with that name already exists.</p>';return;}
+        subjects.push({name,icon:document.getElementById("subjectIcon").value.trim()||"📘",description:document.getElementById("subjectDescription").value.trim(),lesson:document.getElementById("subjectLesson").value.trim(),questions:[],custom:true});
+        saveData();document.getElementById("subjectMessage").innerHTML='<div class="result">Your subject was added successfully!</div>';document.getElementById("subjectForm").reset();displaySubjects(subjects);
+    };
+}
+
+function displaySubjects(list){
+    const grid=document.getElementById("subjectGrid");
+    grid.innerHTML=list.map(subject=>{const index=subjects.indexOf(subject);const custom=subject.custom===true || !DEFAULT_NAMES.includes(subject.name.toLowerCase());
+        return `<div class="subject-card"><div onclick="openSubject(${index})"><div class="subject-icon">${subject.icon}</div><h3>${escapeHTML(subject.name)}</h3><p>${escapeHTML(subject.description)}</p><button type="button">Open Subject</button></div>
+        ${custom?`<div class="subject-actions"><button class="secondary small" onclick="editSubject(${index})">Edit</button><button class="danger small" onclick="deleteSubject(${index})">Remove</button></div>`:""}</div>`;
+    }).join("");
+}
+function searchSubjects(){const value=document.getElementById("search").value.toLowerCase();displaySubjects(subjects.filter(s=>s.name.toLowerCase().includes(value)));}
+function editSubject(index){
+    const s=subjects[index];if(!s || (s.custom!==true && DEFAULT_NAMES.includes(s.name.toLowerCase())))return;
+    editingSubjectIndex=index;document.getElementById("editSubjectBox").innerHTML=`<div class="edit-box"><h3>Edit ${s.name}</h3><form id="editForm"><input id="editName" type="text" value="${escapeHTML(s.name)}" placeholder="Subject name" required><input id="editIcon" type="text" value="${escapeHTML(s.icon||"")}" placeholder="Icon"><input id="editDescription" type="text" value="${escapeHTML(s.description||"")}" placeholder="Description" required><textarea id="editLesson" required>${escapeHTML(s.lesson||"")}</textarea><button type="submit">Save Changes</button><button type="button" class="secondary" onclick="cancelEdit()">Cancel</button></form></div>`;
+    document.getElementById("editForm").onsubmit=function(e){e.preventDefault();const name=document.getElementById("editName").value.trim();if(subjects.some((x,i)=>i!==index&&x.name.toLowerCase()===name.toLowerCase())){alert("A subject with that name already exists.");return;}s.name=name;s.icon=document.getElementById("editIcon").value.trim()||"📘";s.description=document.getElementById("editDescription").value.trim();s.lesson=document.getElementById("editLesson").value.trim();saveData();cancelEdit();displaySubjects(subjects);};
+}
+function cancelEdit(){editingSubjectIndex=null;const box=document.getElementById("editSubjectBox");if(box)box.innerHTML="";}
+function deleteSubject(index){const s=subjects[index];if(!s || (s.custom!==true && DEFAULT_NAMES.includes(s.name.toLowerCase())))return;if(!confirm(`Remove "${s.name}" and its questions? This cannot be undone.`))return;subjects.splice(index,1);saveData();displaySubjects(subjects);cancelEdit();}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openSubject(index){currentSubject=index;currentTab="lesson";quizQuestions=[];renderSubject();}
+function renderSubject(){const subject=subjects[currentSubject];if(!subject){showHome();return;}document.getElementById("app").innerHTML=`<section class="container"><div class="page"><span class="back" onclick="showHome()">← Back to Subjects</span><h1>${escapeHTML(subject.icon)} ${escapeHTML(subject.name)}</h1><p>${escapeHTML(subject.description)}</p><div class="tabs"><button class="${currentTab==="lesson"?"active":""}" onclick="changeTab('lesson')">📖 Lesson</button><button class="${currentTab==="quiz"?"active":""}" onclick="changeTab('quiz')">📝 Take Quiz</button><button class="${currentTab==="add"?"active":""}" onclick="changeTab('add')">➕ Add Question</button></div><div id="content"></div></div></section>`;if(currentTab==="lesson")renderLesson();if(currentTab==="quiz")renderQuiz();if(currentTab==="add")renderAddQuestion();}
+function changeTab(tab){currentTab=tab;renderSubject();}
+function renderLesson(){const s=subjects[currentSubject];document.getElementById("content").innerHTML=`<div class="lesson"><h2>Lesson: ${escapeHTML(s.name)}</h2><p>${escapeHTML(s.lesson)}</p><button onclick="changeTab('quiz')">Start Quiz →</button></div>`;}
+// Create a multiple-choice question with randomized answer positions.
+function generatedMCQ(q, correct, distractors){
+    const answerText=String(correct);
+    const choices=[...new Set([answerText,...distractors.map(String)])].slice(0,4);
+    const match=answerText.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+    let offset=1;
+    while(choices.length<4){
+        const candidate=match ? `${Number(match[1])+offset}${match[2]}` : `${answerText} (alternative ${offset})`;
+        if(!choices.includes(candidate)) choices.push(candidate);
+        offset++;
+    }
+    const mixed=shuffle(choices);
+    return {q, options:mixed, answer:mixed.indexOf(answerText)};
+}
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function uniqueDistractors(answer, step=1){
+    return [answer+step, answer-step, answer+step*2].filter(x=>x!==answer);
+}
+
+// Procedural question generators. Numbers and problem structures change with every level.
+function generateLevelQuestion(subject, level){
+    const name=subject.name.toLowerCase();
+    const scale=Math.max(1,level);
+    if(name==='mathematics'){
+        const type=randInt(0,4), n=5+scale*8;
+        if(type===0){const a=randInt(2,n),b=randInt(2,n*2),ans=a+b;return generatedMCQ(`Level ${level}: Calculate ${a} + ${b}.`,ans,uniqueDistractors(ans,randInt(2,5)));}
+        if(type===1){const a=randInt(n,n*3),b=randInt(2,n),ans=a-b;return generatedMCQ(`Level ${level}: Calculate ${a} − ${b}.`,ans,uniqueDistractors(ans,randInt(2,5)));}
+        if(type===2){const a=randInt(2,Math.min(30,n)),b=randInt(2,Math.min(20,n)),ans=a*b;return generatedMCQ(`Level ${level}: What is ${a} × ${b}?`,ans,uniqueDistractors(ans,randInt(3,9)));}
+        if(type===3){const a=randInt(2,scale+8),x=randInt(2,scale+10),b=randInt(1,scale*5+10),c=a*x+b;return generatedMCQ(`Level ${level}: Solve for x: ${a}x + ${b} = ${c}.`,x,[x+1,x-1,x+2]);}
+        const a=randInt(1,scale+5),b=randInt(1,scale+8),x=randInt(1,scale+5),ans=a*x*x+b*x;return generatedMCQ(`Level ${level}: Evaluate ${a}x² + ${b}x when x = ${x}.`,ans,uniqueDistractors(ans,randInt(2,7)));
+    }
+    if(name==='physics'){
+        const type=randInt(0,4), n=scale*5+10;
+        if(type===0){const t=randInt(2,scale+6),v=randInt(3,n),d=v*t;return generatedMCQ(`Level ${level}: A vehicle travels ${d} m in ${t} s. What is its average speed?`,`${v} m/s`,[`${v+t} m/s`,`${d+t} m/s`,`${d/t+t} m/s`]);}
+        if(type===1){const m=randInt(2,n),a=randInt(2,scale+8),f=m*a;return generatedMCQ(`Level ${level}: What force accelerates a ${m} kg object at ${a} m/s²?`,`${f} N`,[`${m+a} N`,`${f+m} N`,`${Math.max(1,f-a)} N`]);}
+        if(type===2){const f=randInt(3,n),d=randInt(2,scale+8),w=f*d;return generatedMCQ(`Level ${level}: A force of ${f} N moves an object ${d} m. How much work is done?`,`${w} J`,[`${f+d} J`,`${w+f} J`,`${Math.max(1,w-d)} J`]);}
+        if(type===3){const r=randInt(2,scale+8),i=randInt(2,n),v=r*i;return generatedMCQ(`Level ${level}: A ${r} Ω resistor carries ${i} A. Find the voltage.`,`${v} V`,[`${r+i} V`,`${v+r} V`,`${Math.max(1,v-i)} V`]);}
+        const m=randInt(2,n),v=randInt(2,scale+8),p=m*v;return generatedMCQ(`Level ${level}: A ${m} kg object moves at ${v} m/s. What is its momentum?`,`${p} kg·m/s`,[`${m+v} kg·m/s`,`${p+m} kg·m/s`,`${Math.max(1,p-v)} kg·m/s`]);
+    }
+    if(name==='chemistry'){
+        const type=randInt(0,5),z=randInt(3,20+scale*3),neutrons=randInt(2,20+scale*3);
+        if(type===0)return generatedMCQ(`Level ${level}: A neutral atom has atomic number ${z}. How many electrons does it have?`,z,[z+1,z-1,z+2]);
+        if(type===1){const mass=z+neutrons;return generatedMCQ(`Level ${level}: An atom has ${z} protons and ${neutrons} neutrons. What is its mass number?`,mass,[mass+1,mass-1,z+neutrons+2]);}
+        if(type===2){const moles=randInt(1,scale+5),liters=randInt(1,scale+5),molarity=(moles/liters).toFixed(2);return generatedMCQ(`Level ${level}: ${moles} mol of solute is dissolved to make ${liters} L of solution. What is the molarity?`,`${molarity} M`,[`${(moles*liters).toFixed(2)} M`,`${(moles+liters).toFixed(2)} M`,`${(liters/moles).toFixed(2)} M`]);}
+        if(type===3){const protons=randInt(3,20+scale*2),charge=randInt(1,Math.min(3,protons-1)),electrons=protons-charge;return generatedMCQ(`Level ${level}: An ion has ${protons} protons and a +${charge} charge. How many electrons does it have?`,electrons,[protons,protons+charge,electrons+charge]);}
+        if(type===4){const ph=randInt(1,6);return generatedMCQ(`Level ${level}: A solution has a pH of ${ph}. Is it acidic, neutral, or basic?`,'Acidic',['Neutral','Basic','Cannot be classified']);}
+        const grams=randInt(2,scale*5+12),molarMass=randInt(2,scale*3+8),moles=(grams/molarMass).toFixed(2);return generatedMCQ(`Level ${level}: A sample has ${grams} g mass and a molar mass of ${molarMass} g/mol. How many moles are present?`,`${moles} mol`,[`${(grams*molarMass).toFixed(2)} mol`,`${(grams+molarMass).toFixed(2)} mol`,`${(molarMass/grams).toFixed(2)} mol`]);
+    }
+    if(name==='biology'){
+        const type=randInt(0,5);
+        if(type===0){const start=randInt(2,scale+5),div=randInt(1,Math.min(5,scale+2)),ans=start*Math.pow(2,div);return generatedMCQ(`Level ${level}: A cell population starts with ${start} cells. If every cell divides ${div} times, how many cells will there be?`,ans,[ans+start,ans/2,ans+div]);}
+        if(type===1){const total=randInt(2,20+scale*2)*10,percent=randInt(1,9)*10,ans=total*percent/100;return generatedMCQ(`Level ${level}: ${percent}% of a population of ${total} organisms show a trait. How many organisms is that?`,ans,[ans+1,Math.max(0,ans-1),ans+percent]);}
+        if(type===2){const parents=randInt(2,scale+6),offspring=randInt(2,scale+8),ans=parents*offspring;return generatedMCQ(`Level ${level}: Each of ${parents} parent organisms produces ${offspring} offspring. How many offspring are produced in total?`,ans,[ans+parents,ans-offspring,parents+offspring]);}
+        if(type===3){const chromosomes=randInt(4,scale*2+20),daughter=chromosomes;return generatedMCQ(`Level ${level}: A body cell with ${chromosomes} chromosomes completes mitosis. How many chromosomes should each daughter cell normally receive?`,daughter,[chromosomes*2,chromosomes/2,chromosomes+2]);}
+        if(type===4){const x=randInt(2,scale+5),y=randInt(2,scale+5),total=x*y;return generatedMCQ(`Level ${level}: A microscope view shows ${x} rows with ${y} cells in each row. How many cells are visible?`,total,[total+x,total-y,x+y]);}
+        const generation=randInt(2,scale+4),base=randInt(2,4),total=Math.pow(base,generation);return generatedMCQ(`Level ${level}: A population triples each generation. Starting with 1 organism, how many are present after ${generation} generations?`,Math.pow(3,generation),[Math.pow(2,generation),Math.pow(3,generation-1),Math.pow(3,generation)+3]);
+    }
+    if(name==='programming'){
+        const type=randInt(0,5),a=randInt(2,scale*4+8),b=randInt(2,scale*3+6),c=randInt(1,scale+4);
+        if(type===0){const ans=a+b*c;return generatedMCQ(`Level ${level}: In C, what value does int result = ${a} + ${b} * ${c}; store in result?`,ans,[(a+b)*c,a*b+c,ans+c]);}
+        if(type===1){const ans=a*b-c;return generatedMCQ(`Level ${level}: What is the value of int result = ${a} * ${b} - ${c};?`,ans,[a*(b-c),a+b-c,ans+c]);}
+        if(type===2){const limit=randInt(3,scale+8),start=randInt(0,2),step=randInt(1,3),ans=Math.ceil((limit-start)/step);return generatedMCQ(`Level ${level}: How many times does this loop run? for (int i = ${start}; i < ${limit}; i += ${step})`,ans,[ans+1,Math.max(0,ans-1),ans*2]);}
+        if(type===3){const arr=Array.from({length:5},()=>randInt(1,scale*3+10)),idx=randInt(0,4);return generatedMCQ(`Level ${level}: Given int values[5] = {${arr.join(', ')}};, what is values[${idx}]?`,arr[idx],[arr[(idx+1)%5],arr[(idx+2)%5],arr[(idx+3)%5]]);}
+        if(type===4){const x=randInt(2,scale*3+8),y=randInt(2,scale*3+8);return generatedMCQ(`Level ${level}: What does the expression (${x} > ${y}) evaluate to in C?`,x>y?'1 (true)':'0 (false)',['0 (false)','1 (true)','-1']);}
+        const values=[randInt(1,9),randInt(1,9),randInt(1,9)],ans=values.reduce((a,b)=>a+b,0);return generatedMCQ(`Level ${level}: What is printed by int n[3] = {${values.join(', ')}}; printf("%d", n[0] + n[1] + n[2]);`,ans,[ans+1,ans-1,values[0]*values[1]*values[2]]);
+    }
+    if(name==='english'){
+        const tier=Math.min(4,Math.floor((level-1)/3));
+        const types=tier===0?4:tier===1?6:tier===2?8:10;
+        const type=randInt(0,types-1);
+        const pick=a=>a[randInt(0,a.length-1)];
+        if(type===0){const pairs=[['The student','studies','study'],['My friends','play','plays'],['The teacher','explains','explain'],['Those engineers','design','designs'],['A computer','processes','process'],['The players','train','trains'],['Each member','has','have'],['Neither answer','is','are']];const x=pick(pairs);return generatedMCQ(`Level ${level}: Choose the verb that agrees with the subject: "${x[0]} ___ every day."`,x[1],[x[2],'were','being']);}
+        if(type===1){const rows=[['She ___ already finished her assignment.','has','have','had been','having'],['They ___ waiting since morning.','have been','has been','is','was'],['By next week, we ___ the project.','will have completed','complete','completed','has completed'],['I ___ the lesson before the quiz started.','had reviewed','have review','am reviewing','reviews']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the correct verb phrase. ${x[0]}`,x[1],x.slice(2));}
+        if(type===2){const rows=[['The machine operates ___.','smoothly','smooth','smoothness','smoother'],['She gave a ___ explanation.','clear','clearly','clarity','clearing'],['The students worked ___.','carefully','careful','care','caring'],['That was an ___ decision.','important','importantly','importance','import']];const x=pick(rows);return generatedMCQ(`Level ${level}: Select the correct word form. ${x[0]}`,x[1],x.slice(2));}
+        if(type===3){const rows=[['Although it was raining, ___.','the match continued','but the match continued','the match continuing','because the match'],['The device failed ___ it overheated.','because','although','unless','despite'],['You may leave ___ you finish the task.','after','despite','whereas','unless of']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the best conjunction or clause completion. ${x[0]}`,x[1],x.slice(2));}
+        if(type===4){const rows=[['Which sentence uses the apostrophe correctly?','The students’ projects were displayed.','The students project’s were displayed.','The student’s projects were displayed by thems.','The students projects’ were displayed.'],['Which sentence has correct comma use?','After the class, we reviewed the notes.','After, the class we reviewed the notes.','After the class we, reviewed the notes.','After the, class we reviewed the notes.'],['Which sentence is punctuated correctly?','“Please submit your work,” the teacher said.','“Please submit your work” the teacher, said.','Please, submit your work” the teacher said.','“Please submit your work, the teacher said.”']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the correctly punctuated sentence.`,x[1],x.filter((v,i)=>i>0&&i!==1));}
+        if(type===5){const rows=[['concise','brief','lengthy','unclear','ordinary'],['reluctant','hesitant','eager','certain','careless'],['accurate','correct','false','rough','uncertain'],['abundant','plentiful','scarce','empty','limited']];const x=pick(rows);return generatedMCQ(`Level ${level}: Which word is closest in meaning to "${x[0]}"?`,x[1],x.slice(2));}
+        if(type===6){const rows=[['scarce','rare','common','plentiful','usual'],['expand','enlarge','reduce','hide','divide'],['ancient','modern','old','historic','early'],['optimistic','hopeful','doubtful','positive','confident']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the antonym of "${x[0]}".`,x[1],x.slice(2));}
+        if(type===7){const rows=[['The report was written by Ana.','Ana wrote the report.','Ana was writing by the report.','The report wrote Ana.','Ana has written by report.'],['The team completed the project.','The project was completed by the team.','The project completed the team.','The team was completed by the project.','The project is completing team.']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the correct active or passive voice transformation.`,x[1],x.filter((v,i)=>i>0&&i!==1));}
+        if(type===8){const rows=[['The book, ___ I borrowed, is useful.','which','who','where','whose'],['The student ___ won the award is my friend.','who','which','where','when'],['This is the laboratory ___ we conducted the test.','where','who','whose','which']];const x=pick(rows);return generatedMCQ(`Level ${level}: Select the correct relative pronoun or adverb. ${x[0]}`,x[1],x.slice(2));}
+        const rows=[['Neither the instructor nor the students ___ absent.','were','was','is','has'],['Each of the answers ___ checked carefully.','was','were','are','have'],['The news ___ surprising.','is','are','were','have']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the correct verb for this sentence. ${x[0]}`,x[1],x.slice(2));
+    }
+    return null;
+}
+
+function renderQuiz(){
+    const subject=subjects[currentSubject],content=document.getElementById("content");
+    const level=profile.subjectLevels[subject.name]||1;
+    if(!quizQuestions.length||quizSubmitted){
+        const historyKey=subject.name+"::generated";
+        const used=new Set(profile.history[historyKey]||[]);
+        const generated=[];
+        // Generate a fresh set and reject any question already seen by this browser.
+        for(let i=0;i<10;i++){
+            let q=null,attempts=0;
+            while(attempts<100){q=generateLevelQuestion(subject,level);attempts++;if(!q)break;const key=questionKey(q);if(!used.has(key)&&!generated.some(old=>questionKey(old)===key)){used.add(key);break;}q=null;}
+            if(q)generated.push(q);
+        }
+        // Subjects without a procedural generator use their saved question bank.
+        if(generated.length<10){
+            const bank=subject.questions||[];
+            const bankHistory=profile.history[subject.name]||[];
+            let available=shuffle(bank.filter(q=>!bankHistory.includes(questionKey(q))));
+            if(available.length<10-generated.length){available=shuffle(bank);}
+            generated.push(...available.slice(0,10-generated.length));
+        }
+        quizQuestions=generated;
+        quizSubmitted=false;
+    }
+    if(!quizQuestions.length){content.innerHTML=`<h2>${escapeHTML(subject.name)} Quiz</h2><p>This subject needs questions before you can start.</p><button onclick="changeTab('add')">Add Questions</button>`;return;}
+    content.innerHTML=`<h2>${escapeHTML(subject.name)} Quiz</h2><div class="profile-panel"><h3>Level ${level}</h3><p>Difficulty: ${level<=3?'Beginner':level<=7?'Intermediate':level<=15?'Advanced':'Expert'} ${level>15?'+'+ (level-15):''}</p><p class="muted">Complete these 10 questions to unlock Level ${level+1}. New levels generate harder questions.</p></div><p class="muted">10 questions in this level. Generated questions use new values and combinations. Your progress is saved in this browser.</p><form id="quizForm">${quizQuestions.map((q,i)=>`<div class="question"><h3>${i+1}. ${escapeHTML(q.q)}</h3>${q.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" required> ${String.fromCharCode(65+j)}. ${escapeHTML(o)}</label>`).join("")}</div>`).join("")}<button type="submit">Submit Answers</button></form><div id="quizResult"></div>`;
+    document.getElementById("quizForm").onsubmit=function(event){
+        event.preventDefault();let score=0,wrong=0,feedback="";
+        quizQuestions.forEach((q,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`);const answer=Number(selected.value);if(answer===q.answer){score++;feedback+=`<div class="question"><h3>${i+1}. ${escapeHTML(q.q)}</h3><p class="correct">✓ Correct!</p><p>Answer key: ${String.fromCharCode(65+q.answer)}. ${escapeHTML(q.options[q.answer])}</p></div>`;}else{wrong++;feedback+=`<div class="wrong"><h3>${i+1}. ${escapeHTML(q.q)}</h3><p>Your answer: ${escapeHTML(q.options[answer])}</p><p class="correct">Correct answer: ${String.fromCharCode(65+q.answer)}. ${escapeHTML(q.options[q.answer])}</p></div>`;}});
+        const total=quizQuestions.length,percentage=Math.round(score/total*100),scoring=applyQuizScoring(score,total,15),{actualRP,earnedXP,oldRank,newRank}=scoring;
+        const historyKey=subject.name+"::generated";profile.history[historyKey]=[...(profile.history[historyKey]||[]),...quizQuestions.map(questionKey)];
+        profile.history[subject.name]=[...(profile.history[subject.name]||[]),...quizQuestions.map(questionKey)];
+        profile.subjectLevels[subject.name]=level+1;saveProfile();quizSubmitted=true;
+        document.getElementById("quizResult").innerHTML=`<div class="result"><h2>Level ${level} Complete!</h2>Score: ${score} / ${total}<br>Percentage: ${percentage}%<br>Rank Points: ${actualRP>=0?"+":""}${actualRP} RP<br>Experience: +${earnedXP} XP<br>Current Rank: ${newRank}<br>Next: Level ${level+1}<br>${oldRank!==newRank?`Rank changed from ${oldRank} to ${newRank}!<br>`:""}${percentage>=75?"Great job! Keep learning!":"Keep practicing. Review the answer keys below."}</div><h2 style="margin-top:25px">Answer Review</h2>${feedback}<button onclick="startNewQuiz()">Start Level ${level+1}</button><button class="secondary" onclick="showHome()">View Profile</button>`;
+        document.querySelectorAll("#quizForm input").forEach(input=>input.disabled=true);
+    };
+}
+function startNewQuiz(){quizQuestions=[];quizSubmitted=false;renderQuiz();}
+function renderAddQuestion(){document.getElementById("content").innerHTML=`<h2>Add Your Own Question</h2><p class="muted">Create a multiple-choice question for this subject.</p><form id="addForm"><input type="text" id="newQuestion" placeholder="Enter your question" required><input type="text" id="option1" placeholder="Option A" required><input type="text" id="option2" placeholder="Option B" required><input type="text" id="option3" placeholder="Option C" required><input type="text" id="option4" placeholder="Option D" required><p>Choose the correct answer:</p><select id="correctAnswer"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select><button type="submit">Save Question</button></form><div id="saveMessage"></div>`;
+    document.getElementById("addForm").onsubmit=function(event){event.preventDefault();const subject=subjects[currentSubject];subject.questions.push({q:document.getElementById("newQuestion").value.trim(),options:[1,2,3,4].map(i=>document.getElementById("option"+i).value.trim()),answer:Number(document.getElementById("correctAnswer").value)});saveData();document.getElementById("saveMessage").innerHTML=`<div class="result">Question added successfully!<br>Total questions: ${subject.questions.length}</div>`;document.getElementById("addForm").reset();};
+}
+
+
+// Upload & Study: read one or more files and create different test formats.
+function showFileStudio(){
+    const app=document.getElementById('app');
+    app.innerHTML=`<section class="container"><div class="page"><span class="back" onclick="showHome()">← Back to Home</span><h1>📄 Upload & Study</h1><p class="muted">Upload one or more modules or reviewers. Choose the test format and question count before generating your practice test.</p>
+    <div class="upload-panel"><div class="upload-drop"><h2>Choose your study files</h2><p class="muted">Supported formats: PDF, DOCX, and TXT. You can select multiple files. Maximum 15 MB per file. Text is processed in your browser.</p><input id="studyFile" type="file" multiple accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><div id="fileStatus" class="file-status">No files selected yet.</div></div>
+    <div class="file-quiz-options"><div><label for="fileTestType">Type of test</label><select id="fileTestType"><option value="multiple">Multiple Choice</option><option value="identification">Identification</option><option value="truefalse">True or False</option></select></div><div><label for="fileQuestionCount">Number of questions</label><select id="fileQuestionCount"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option><option value="custom">Custom (21-100)</option></select><input id="customFileQuestionCount" type="number" min="21" max="100" placeholder="Enter 21 to 100" style="display:none"></div><div><label for="fileDifficulty">Difficulty</label><select id="fileDifficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div></div>
+    <button id="generateFileQuiz" onclick="generateFileQuiz()" disabled>Generate Test</button></div><div id="fileQuizArea"></div></div></section>`;
+    document.getElementById('studyFile').addEventListener('change',handleStudyFiles);
+    document.getElementById('fileQuestionCount').addEventListener('change',e=>{document.getElementById('customFileQuestionCount').style.display=e.target.value==='custom'?'block':'none';});
+}
+async function extractStudyFile(file){
+    const ext=file.name.split('.').pop().toLowerCase();let text='';
+    if(ext==='txt')text=await file.text();
+    else if(ext==='docx'){
+        if(!window.mammoth)throw new Error('Word document reader did not load. Refresh the page and try again.');
+        const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});text=result.value||'';
+    }else if(ext==='pdf'){
+        if(!window.pdfjsLib)throw new Error('PDF reader did not load. Refresh the page and try again.');
+        pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let pages=[];
+        for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n);const content=await page.getTextContent();pages.push(content.items.map(item=>item.str).join(' '));}
+        text=pages.join('\n');
+    }else throw new Error(file.name+': unsupported file type.');
+    text=text.replace(/\s+/g,' ').trim();
+    if(text.length<80)throw new Error(file.name+': not enough readable text. Scanned PDFs may need OCR first.');
+    return text;
+}
+async function handleStudyFiles(event){
+    const files=[...event.target.files],status=document.getElementById('fileStatus'),button=document.getElementById('generateFileQuiz');
+    uploadedStudyText='';uploadedStudyName='';uploadedStudyFiles=[];button.disabled=true;
+    if(!files.length){status.textContent='No files selected yet.';return;}
+    if(files.some(f=>f.size>15*1024*1024)){status.textContent='Each file must be under 15 MB. Please select your files again.';return;}
+    status.textContent=`Reading ${files.length} file(s)...`;
+    try{
+        const parts=[];
+        for(const file of files){const text=await extractStudyFile(file);parts.push({name:file.name,text});}
+        uploadedStudyFiles=parts;uploadedStudyText=parts.map(x=>x.text).join('\n');uploadedStudyName=parts.map(x=>x.name).join(', ');button.disabled=false;
+        status.textContent=`Ready: ${parts.length} file(s), ${(uploadedStudyText.length).toLocaleString()} characters extracted.`;
+    }catch(err){status.textContent=err.message||'Could not read the selected files.';uploadedStudyFiles=[];uploadedStudyText='';}
+}
+function cleanStudySentence(s){
+    return s.replace(/\s+/g,' ').replace(/[•▪●]/g,' ').replace(/^\s*\d+[.)]\s*/,'').replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9.,;:!?()%-]+$/g,'').trim();
+}
+function studySentences(text){
+    const normalized=text.replace(/\r/g,'\n').replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();
+    return [...new Set((normalized.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(cleanStudySentence).filter(x=>x.length>=35&&x.length<=360&&!/^page\s+\d+/i.test(x)&&!/^https?:/i.test(x)))];
+}
+const studyStopWords=new Set('which there their about these those because between through where while would could should after before other being using known often first second third that this from with have has into than then them they your also most such some very what when were been each both only over under'.split(' '));
+function studyTerms(text){
+    const counts={};(text.match(/\b[A-Za-z][A-Za-z-]{3,}\b/g)||[]).forEach(w=>{const k=w.toLowerCase();if(!studyStopWords.has(k))counts[k]=(counts[k]||0)+1;});
+    return Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+}
+function escapeRegExp(value){return value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function studyDefinitions(sentences){
+    const defs=[];
+    sentences.forEach(sentence=>{
+        const m=sentence.match(/^([A-Z][A-Za-z0-9 -]{2,35}?)\s+(?:is|are|refers to|means|is defined as)\s+(.{20,})$/);
+        if(m){const term=m[1].trim();if(term.split(/\s+/).length<=4&&!/^(the|this|these|those|there|it)\b/i.test(term))defs.push({term,definition:m[2].trim(),source:sentence});}
+    });
+    return defs;
+}
+function makeStudyMCQ(sentences,text,count,difficulty){
+    const terms=studyTerms(text),defs=shuffle(studyDefinitions(sentences)),out=[],seen=new Set();
+    for(const item of defs){
+        if(out.length>=count)break;
+        const distractors=shuffle([...new Set(defs.map(d=>d.term).filter(t=>t.toLowerCase()!==item.term.toLowerCase()))]).slice(0,3);
+        if(distractors.length<3)continue;
+        const options=shuffle([item.term,...distractors]);
+        const q=`Which term is described? ${item.definition}`;
+        const key=q.toLowerCase();if(seen.has(key))continue;seen.add(key);
+        out.push({q,options,answer:options.indexOf(item.term),explanation:item.source,type:'multiple'});
+    }
+    const candidates=shuffle(sentences);
+    for(const sentence of candidates){
+        if(out.length>=count)break;
+        const words=(sentence.match(/\b[A-Za-z][A-Za-z-]{4,}\b/g)||[]).filter(w=>!studyStopWords.has(w.toLowerCase()));
+        if(!words.length)continue;
+        const target=shuffle(words)[0],blank=sentence.replace(new RegExp('\\b'+escapeRegExp(target)+'\\b','i'),'________');
+        const distractors=shuffle([...new Set(terms.filter(w=>w!==target.toLowerCase()&&Math.abs(w.length-target.length)<=(difficulty==='hard'?7:4))) ]).slice(0,3);
+        if(distractors.length<3)continue;
+        const options=shuffle([target,...distractors]),key=blank.toLowerCase();if(seen.has(key))continue;seen.add(key);
+        out.push({q:blank,options,answer:options.indexOf(target),explanation:sentence,type:'multiple'});
+    }
+    return out.slice(0,count);
+}
+function makeIdentification(sentences,count){
+    const out=[],seen=new Set();
+    shuffle(studyDefinitions(sentences)).forEach(item=>{
+        if(out.length>=count)return;
+        const key=item.definition.toLowerCase();if(seen.has(key))return;seen.add(key);
+        out.push({q:item.definition,answer:item.term,explanation:item.source,type:'identification'});
+    });
+    return out.slice(0,count);
+}
+function makeTrueFalse(sentences,count,text){
+    const definitions=shuffle(studyDefinitions(sentences)),candidates=shuffle(sentences),trueItems=[],falseItems=[],seen=new Set();
+    const definedTerms=[...new Set(definitions.map(d=>d.term))];
+    const addTrue=sentence=>{const key=sentence.toLowerCase();if(!seen.has(key)){seen.add(key);trueItems.push({q:sentence,answer:true,explanation:sentence,type:'truefalse'});}};
+    const addFalse=(source,term,replacement)=>{
+        if(!term||!replacement||term.toLowerCase()===replacement.toLowerCase())return;
+        const altered=source.replace(new RegExp('\\b'+escapeRegExp(term)+'\\b','i'),replacement);
+        const key=altered.toLowerCase();
+        if(altered!==source&&!seen.has(key)){seen.add(key);falseItems.push({q:altered,answer:false,explanation:source,type:'truefalse'});}
+    };
+    // Prefer definition statements because their key terms can be replaced with another term from the same material.
+    definitions.forEach(item=>{
+        if(definedTerms.length>1){
+            const replacement=shuffle(definedTerms.filter(t=>t.toLowerCase()!==item.term.toLowerCase()))[0];
+            addFalse(item.source,item.term,replacement);
+        }
+    });
+    // If the source has few formal definitions, create false statements by replacing a named term with another distinct term.
+    if(falseItems.length<Math.floor(count/2)){
+        const namedTerms=[...new Set((text.match(/\b[A-Z][A-Za-z-]{3,}\b/g)||[]))];
+        const replacementPool=[...new Set([...definedTerms,...namedTerms])];
+        candidates.forEach(sentence=>{
+            if(falseItems.length>=Math.floor(count/2))return;
+            const termCandidates=replacementPool.filter(t=>new RegExp('\\b'+escapeRegExp(t)+'\\b','i').test(sentence));
+            if(!termCandidates.length)return;
+            const term=termCandidates.sort((x,y)=>y.length-x.length)[0];
+            const replacement=shuffle(replacementPool.filter(t=>t.toLowerCase()!==term.toLowerCase()&&!sentence.toLowerCase().includes(t.toLowerCase())))[0];
+            addFalse(sentence,term,replacement);
+        });
+    }
+    // Use a balanced answer key. Never fill the test with true statements only.
+    const trueNeeded=Math.ceil(count/2),falseNeeded=Math.floor(count/2);
+    candidates.forEach(sentence=>{if(trueItems.length<trueNeeded)addTrue(sentence);});
+    return shuffle([...trueItems.slice(0,trueNeeded),...falseItems.slice(0,falseNeeded)]).slice(0,count);
+}
+function generateFileQuiz(){
+    if(!uploadedStudyText){alert('Upload at least one file first.');return;}
+    const countSelect=document.getElementById('fileQuestionCount');let count=Number(countSelect.value);
+    if(countSelect.value==='custom'){count=Number(document.getElementById('customFileQuestionCount').value);if(!Number.isInteger(count)||count<21||count>100){alert('Enter a whole number from 21 to 100.');return;}}
+    const type=document.getElementById('fileTestType').value,difficulty=document.getElementById('fileDifficulty').value,sentences=studySentences(uploadedStudyText);
+    try{
+        if(sentences.length<3)throw new Error('The selected files do not contain enough readable sentences.');
+        if(type==='multiple')fileQuizQuestions=makeStudyMCQ(sentences,uploadedStudyText,count,difficulty);
+        else if(type==='identification')fileQuizQuestions=makeIdentification(sentences,count);
+        else fileQuizQuestions=makeTrueFalse(sentences,count,uploadedStudyText);
+        if(!fileQuizQuestions.length)throw new Error('Could not create this test type from the selected material. Try another test type or upload files with more text.');
+        if(fileQuizQuestions.length<count)alert(`Only ${fileQuizQuestions.length} suitable questions could be created from these files.`);
+        fileQuizSource=uploadedStudyFiles.map(x=>x.name).join(', ');renderFileQuiz(type);
+    }catch(err){alert(err.message||'Could not generate questions from these files.');}
+}
+function renderFileQuiz(type){
+    const area=document.getElementById('fileQuizArea'),title={multiple:'Multiple Choice',identification:'Identification',truefalse:'True or False'}[type];
+    const questionHTML=fileQuizQuestions.map((q,i)=>{
+        let answerUI='';
+        if(type==='multiple')answerUI=q.options.map((o,j)=>`<label><input type="radio" name="fq${i}" value="${j}" required> ${String.fromCharCode(65+j)}. ${escapeHTML(o)}</label>`).join('');
+        else if(type==='truefalse')answerUI=`<label><input type="radio" name="fq${i}" value="true" required> True</label><label><input type="radio" name="fq${i}" value="false" required> False</label>`;
+        else answerUI=`<input type="text" name="fq${i}" placeholder="Type your answer" required>`;
+        return `<div class="question"><h3>${i+1}. ${escapeHTML(q.q)}</h3>${answerUI}</div>`;
+    }).join('');
+    area.innerHTML=`<h2 style="margin-top:25px">${title} Test</h2><p class="muted">${fileQuizQuestions.length} questions from: ${escapeHTML(fileQuizSource)}</p><form id="uploadedQuizForm">${questionHTML}<button type="submit">Submit Answers</button></form><div id="uploadedQuizResult"></div>`;
+    document.getElementById('uploadedQuizForm').onsubmit=function(e){
+        e.preventDefault();const form=e.currentTarget;let score=0,feedback='';
+        fileQuizQuestions.forEach((q,i)=>{
+            const field=form.elements[`fq${i}`];let userAnswer='',isCorrect=false,correctText='';
+            if(type==='multiple'){const chosen=form.querySelector(`input[name="fq${i}"]:checked`);const n=Number(chosen.value);userAnswer=q.options[n];isCorrect=n===q.answer;correctText=q.options[q.answer];}
+            else if(type==='truefalse'){const chosen=form.querySelector(`input[name="fq${i}"]:checked`);userAnswer=chosen.value==='true'?'True':'False';isCorrect=(chosen.value==='true')===q.answer;correctText=q.answer?'True':'False';}
+            else if(type==='identification'){userAnswer=field.value.trim();isCorrect=userAnswer.toLowerCase().replace(/[^a-z0-9]/g,'')===q.answer.toLowerCase().replace(/[^a-z0-9]/g,'');correctText=q.answer;}
+            else{userAnswer=field.value.trim();isCorrect=userAnswer.toLowerCase().replace(/[^a-z0-9]/g,'')===q.answer.toLowerCase().replace(/[^a-z0-9]/g,'');correctText=q.answer;}
+            if(isCorrect)score++;
+            feedback+=`<div class="${isCorrect?'question':'wrong'}"><b>${i+1}. ${isCorrect?'Correct':'Incorrect'}</b><p>Your answer: ${escapeHTML(userAnswer||'No answer')}</p><p class="correct">Correct answer: ${escapeHTML(correctText)}</p><p>Source: ${escapeHTML(q.explanation)}</p></div>`;
+        });
+        const total=fileQuizQuestions.length,percentage=Math.round(score/total*100),scoring=applyQuizScoring(score,total,5),{wrong,actualRP,earnedXP}=scoring;
+        form.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true);
+        const result=document.getElementById('uploadedQuizResult');
+        result.innerHTML=`<div class="result"><h2>Test Results</h2><p>Score: ${score} / ${total}</p><p>Percentage: ${percentage}%</p><p>Correct: ${score} | Incorrect: ${wrong}</p><p>Rank Points: ${actualRP>=0?'+':''}${actualRP} RP</p><p>Experience: +${earnedXP} XP</p><p>Current Rank: ${getRank().name}</p><p>${percentage>=75?'Great work!':'Review the answer key below and try again.'}</p></div><h2 style="margin-top:22px">Answer Key</h2>${feedback}<button onclick="showHome()">Return Home</button><button class="secondary" onclick="showFileStudio()">Create Another Test</button>`;
+        result.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+}
+
+function showSettings(){
+    stopOnlinePolling();
+    const app=document.getElementById('app');
+    app.innerHTML=`<section class="container"><div class="page settings-card"><span class="back" onclick="showHome()">← Back</span><h1>⚙️ Settings</h1><p class="muted">Customize your StudyHub profile and appearance on this device.</p>
+    <div class="settings-row"><div><b>Username</b><p class="muted">Your display name on this device.</p></div><input id="profileName" type="text" value="${escapeHTML(profile.username||'Student')}" style="max-width:240px"></div>
+    <div class="settings-row"><div><b>Profile picture</b><p class="muted">Choose an image from your device.</p></div><input id="profileImage" type="file" accept="image/*" style="max-width:230px"></div>
+    <div class="settings-row"><div><b>Dark mode</b><p class="muted">Change the website appearance.</p></div><button onclick="toggleDarkMode()">${profile.darkMode?'Switch to Light':'Switch to Dark'}</button></div>
+    <div class="settings-row"><div><b>StudyHub Player</b><p class="muted">You are using a guest player identity. Keep this browser data to keep the same identity.</p><div class="auth-account" id="accountDetails">${escapeHTML(profile.username || currentUser?.user_metadata?.display_name || "Guest Player")}</div><button class="danger" onclick="signOutStudyHub()">Reset Player Session</button></div></div>
+    <button onclick="saveSettings()">Save Settings</button><button class="secondary" onclick="showHome()">Cancel</button><div id="settingsMessage"></div></div></section>`;
+}
+function toggleDarkMode(){profile.darkMode=!profile.darkMode;document.body.classList.toggle('dark',profile.darkMode);saveProfile();showSettings();}
+function saveSettings(){
+    const name=document.getElementById('profileName').value.trim();
+    if(!name){alert('Please enter a username.');return;}
+    profile.username=name;
+    const file=document.getElementById('profileImage').files[0];
+    const finish=()=>{saveProfile();showHome();};
+    if(file){
+        if(file.size>1500000){alert('Please choose an image smaller than 1.5 MB.');return;}
+        const reader=new FileReader();reader.onload=()=>{profile.avatar=reader.result;finish();};reader.readAsDataURL(file);
+    }else finish();
+}
+
+let onlinePollTimer = null;
+let onlineCountdownTimer = null;
+let onlineLastRenderKey = null;
+let onlineCurrentCode = null;
+let onlineCurrentMatch = null;
+
+function stopOnlinePolling(){
+    if(onlinePollTimer){clearInterval(onlinePollTimer);onlinePollTimer=null;}
+    if(onlineCountdownTimer){clearInterval(onlineCountdownTimer);onlineCountdownTimer=null;}
+    onlineLastRenderKey=null;
+}
+function onlineEscape(v){return escapeHTML(String(v ?? ""));}
+function showOnlineDuel(){
+    stopOnlinePolling();
+    if(!currentUser){
+        document.getElementById("app").innerHTML='<section class="container"><div class="page"><h2>Connecting...</h2><p>Please wait while StudyHub creates your guest session.</p></div></section>';
+        return;
+    }
+    document.getElementById("app").innerHTML=`<section class="container"><div class="page">
+      <span class="back" onclick="showHome()">← Back to StudyHub</span>
+      <h1>🌐 Online 1V1</h1>
+      <p class="muted">Challenge someone anywhere. Both players create questions, then take turns answering.</p>
+      <div class="form-box"><h2>Create a match</h2><p>Choose the number of questions each player will create and the time limit.</p>
+        <button onclick="showOnlineQuestionCreator()">Create Match</button></div>
+      <div class="form-box"><h2>Join a match</h2>
+        <label for="onlineJoinCode">Enter 4-digit room code</label>
+        <input id="onlineJoinCode" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" autocomplete="one-time-code">
+        <button onclick="joinOnlineMatch()">Join Match</button></div>
+      <p id="onlineStatus" class="muted"></p>
+    </div></section>`;
+}
+function showOnlineQuestionCreator(){
+    document.getElementById("app").innerHTML=`<section class="container"><div class="page">
+      <span class="back" onclick="showOnlineDuel()">← Back</span><h1>Create Online Match</h1>
+      <p>Write your questions and correct answers. Your opponent will answer these questions during their turn.</p>
+      <div class="form-box"><label for="onlineQuestionCount">Questions per player</label>
+        <select id="onlineQuestionCount" onchange="renderOnlineQuestionFields()"><option value="1">1 question</option><option value="3">3 questions</option><option value="5" selected>5 questions</option><option value="10">10 questions</option></select>
+        <label for="onlineSeconds">Time limit per question</label>
+        <select id="onlineSeconds"><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+      <div id="onlineQuestionFields"></div>
+      <button onclick="createOnlineMatch()">Create Room</button><p id="onlineCreateStatus" class="muted"></p>
+    </div></section>`;
+    renderOnlineQuestionFields();
+}
+function renderOnlineQuestionFields(){
+    const count=Number(document.getElementById('onlineQuestionCount')?.value||5);
+    const holder=document.getElementById('onlineQuestionFields');if(!holder)return;
+    holder.innerHTML=Array.from({length:count},(_,i)=>`<div class="question"><h3>Your Question ${i+1}</h3>
+      <label for="onlineQ${i}">Question</label><textarea id="onlineQ${i}" maxlength="500" placeholder="Write question ${i+1}"></textarea>
+      <label for="onlineA${i}">Correct answer</label><input id="onlineA${i}" type="text" maxlength="100" placeholder="Enter the correct answer"></div>`).join('');
+}
+function collectOnlineQuestions(){
+    const count=Number(document.getElementById('onlineQuestionCount')?.value||5),questions=[];
+    for(let i=0;i<count;i++){
+        const question=document.getElementById(`onlineQ${i}`)?.value.trim();
+        const answer=document.getElementById(`onlineA${i}`)?.value.trim();
+        if(!question||!answer)throw new Error(`Please complete question ${i+1} and its answer.`);
+        questions.push({question,answer});
+    }
+    return questions;
+}
+async function createOnlineMatch(){
+    const status=document.getElementById('onlineCreateStatus');
+    try{
+        const questions=collectOnlineQuestions();
+        status.textContent='Creating your room...';
+        const {data,error}=await supabaseClient.rpc('studyhub_create_match',{
+            p_questions:questions,
+            p_question_count:questions.length,
+            p_seconds:Number(document.getElementById('onlineSeconds').value)
+        });
+        if(error)throw error;
+        const code=typeof data==='string'?data:data?.code;
+        if(!code)throw new Error('The room was created, but no code was returned.');
+        onlineCurrentCode=code;await openOnlineMatch(code);
+    }catch(e){console.error(e);if(status)status.textContent=e.message||'Could not create room.';}
+}
+async function joinOnlineMatch(){
+    const code=(document.getElementById('onlineJoinCode')?.value||'').replace(/\D/g,'').slice(0,4);
+    if(!/^\d{4}$/.test(code)){alert('Enter a valid 4-digit room code.');return;}
+    try{
+        const {error}=await supabaseClient.rpc('studyhub_join_match',{p_code:code});
+        if(error)throw error;
+        onlineCurrentCode=code;await openOnlineMatch(code);
+    }catch(e){console.error(e);const status=document.getElementById('onlineStatus');if(status)status.textContent=e.message||'Could not join this room.';}
+}
+async function submitGuestOnlineQuestions(){
+    const status=document.getElementById('guestQuestionStatus');
+    try{
+        const count=Number(onlineCurrentMatch?.question_count||5),questions=[];
+        for(let i=0;i<count;i++){
+            const question=document.getElementById(`guestQ${i}`)?.value.trim();
+            const answer=document.getElementById(`guestA${i}`)?.value.trim();
+            if(!question||!answer)throw new Error(`Please complete question ${i+1} and its answer.`);
+            questions.push({question,answer});
+        }
+        status.textContent='Submitting your questions...';
+        const {error}=await supabaseClient.rpc('studyhub_submit_questions',{p_code:onlineCurrentCode,p_questions:questions});
+        if(error)throw error;
+        await refreshOnlineMatch();
+    }catch(e){console.error(e);if(status)status.textContent=e.message||'Could not submit questions.';}
+}
+async function openOnlineMatch(code){
+    stopOnlinePolling();onlineCurrentCode=code;
+    await refreshOnlineMatch();
+    onlinePollTimer=setInterval(refreshOnlineMatch,1000);
+}
+async function refreshOnlineMatch(){
+    if(!onlineCurrentCode||!currentUser)return;
+    try{
+        const {data,error}=await supabaseClient.rpc("studyhub_get_match",{p_code:onlineCurrentCode});
+        if(error)throw error;
+        onlineCurrentMatch=data;
+        const renderKey=[data.status,data.current_index,data.my_answered,data.host_score,data.guest_score,data.guest_id,data.expires_at,data.host_questions_ready,data.guest_questions_ready,data.countdown_started_at].join("|");
+        if(renderKey!==onlineLastRenderKey){onlineLastRenderKey=renderKey;renderOnlineMatch(data);}
+        updateOnlineCountdown(data);
+    }catch(e){
+        console.error("Online match refresh failed:",e);stopOnlinePolling();
+        document.getElementById("app").innerHTML=`<section class="container"><div class="page"><h2>Connection problem</h2><p>${onlineEscape(e.message)}</p><button onclick="showOnlineDuel()">Back</button></div></section>`;
+    }
+}
+function updateOnlineCountdown(m){
+    if(onlineCountdownTimer){clearInterval(onlineCountdownTimer);onlineCountdownTimer=null;}
+    const tick=()=>{
+        const el=document.getElementById('onlineCountdown');if(!el)return;
+        let remaining=0;
+        if(m.status==='countdown'&&m.countdown_started_at)remaining=Math.max(0,10-Math.floor((Date.now()-new Date(m.countdown_started_at).getTime())/1000));
+        else if(m.status==='playing'&&m.expires_at)remaining=Math.max(0,Math.ceil((new Date(m.expires_at).getTime()-Date.now())/1000));
+        el.textContent=m.status==='countdown'?`${remaining}`:remaining+'s';
+    };
+    tick();
+    if((m.status==='playing'&&m.expires_at)||(m.status==='countdown'&&m.countdown_started_at))onlineCountdownTimer=setInterval(tick,250);
+}
+function renderOnlineMatch(m){
+    const app=document.getElementById("app"),isHost=m.host_id===currentUser.id;
+    const myName=isHost?m.host_name:m.guest_name;
+    const otherName=isHost?(m.guest_name||"Opponent"):(m.host_name||"Creator");
+    const myScore=isHost?m.host_score:m.guest_score,otherScore=isHost?m.guest_score:m.host_score;
+    const scoreLine=`<div class="versus-grid"><div class="score-card"><h3>${onlineEscape(m.host_name)}</h3><h1>${m.host_score}</h1><p>points</p></div><div class="score-card"><h3>${onlineEscape(m.guest_name||'Player 2')}</h3><h1>${m.guest_score}</h1><p>points</p></div></div>`;
+    if(m.status==="waiting"){
+        app.innerHTML=`<section class="container"><div class="page"><h1>Waiting for opponent</h1>
+          <p>Share this 4-digit room code:</p><h1 style="letter-spacing:8px;color:#3157d5">${onlineEscape(m.code)}</h1>
+          <button onclick="copyOnlineCode('${onlineEscape(m.code)}')">Copy Room Code</button>
+          <p class="muted">Your opponent will join and create their own ${m.question_count} questions.</p>
+          <button class="secondary" onclick="showOnlineDuel()">Cancel / Back</button></div></section>`;return;
+    }
+    if(m.status==="guest_setup"){
+        if(isHost){
+            app.innerHTML=`<section class="container"><div class="page"><h1>Opponent is creating questions</h1>${scoreLine}<p>Waiting for ${onlineEscape(otherName)} to submit ${m.question_count} questions.</p><p class="muted">The match starts after both players have submitted their questions.</p></div></section>`;
+        }else{
+            app.innerHTML=`<section class="container"><div class="page"><h1>Your Turn to Create Questions</h1><p>Create ${m.question_count} questions. The creator's questions will be answered by you.</p><div id="guestQuestionFields"></div><button onclick="submitGuestOnlineQuestions()">Submit Questions</button><p id="guestQuestionStatus" class="muted"></p></div></section>`;
+            const holder=document.getElementById('guestQuestionFields');
+            holder.innerHTML=Array.from({length:Number(m.question_count)},(_,i)=>`<div class="question"><h3>Your Question ${i+1}</h3><label for="guestQ${i}">Question</label><textarea id="guestQ${i}" maxlength="500" placeholder="Write question ${i+1}"></textarea><label for="guestA${i}">Correct answer</label><input id="guestA${i}" maxlength="100" placeholder="Enter correct answer"></div>`).join('');
+        }
+        return;
+    }
+    if(m.status==="countdown"){
+        const seconds=Math.max(0,10-Math.floor((Date.now()-new Date(m.countdown_started_at).getTime())/1000));
+        app.innerHTML=`<section class="container"><div class="page"><h1>Get Ready!</h1>${scoreLine}<p>Both question sets are ready.</p><h1 id="onlineCountdown" class="timer">${seconds}</h1><p class="muted">The match starts in 10 seconds.</p></div></section>`;return;
+    }
+    if(m.status==="finished"){
+        stopOnlinePolling();
+        const result=m.host_score===m.guest_score?"It's a tie!":(m.host_score>m.guest_score?m.host_name:m.guest_name)+" wins!";
+        app.innerHTML=`<section class="container"><div class="page"><h1>🏁 Online Match Complete</h1><h2>${onlineEscape(result)}</h2>${scoreLine}
+          <p class="muted">Correct answer: +20 points. Wrong answer or timeout: -5 points.</p>
+          <button onclick="showOnlineDuel()">Play Again</button><button class="secondary" onclick="showHome()">Home</button></div></section>`;return;
+    }
+    const idx=Number(m.current_index||0),turn=m.turn_player_id,itsMyTurn=turn===currentUser.id;
+    const q=m.current_question||{};
+    const answerAlreadySubmitted=Boolean(m.my_answered);
+    app.innerHTML=`<section class="container"><div class="page">
+      ${scoreLine}
+      <p class="muted">Room ${onlineEscape(m.code)} · Question ${idx+1} of ${m.total_questions}</p>
+      <h2 id="onlineCountdown" class="timer">${Math.max(0,Number(m.seconds_remaining??m.seconds_per_question??20))}s</h2>
+      <div class="player-turn"><p class="muted">${itsMyTurn?'YOUR TURN TO ANSWER':'OPPONENT IS ANSWERING'}</p><h2>${onlineEscape(q.question||'Loading question...')}</h2><p class="muted">Question by ${onlineEscape(m.question_owner_name||'Opponent')}</p></div>
+      ${itsMyTurn&&!answerAlreadySubmitted?`<label for="onlineAnswer">Your answer</label><input id="onlineAnswer" type="text" maxlength="100" placeholder="Enter your answer" autocomplete="off"><button onclick="submitOnlineAnswer()">Submit Answer</button>`:answerAlreadySubmitted?`<div class="form-box"><h3>Answer submitted</h3><p>Waiting for the next turn...</p></div>`:`<div class="form-box"><h3>Waiting for ${onlineEscape(otherName)}</h3><p>Your turn will begin when the current answer is submitted or time runs out.</p></div>`}
+      <p class="muted">Correct: +20 points · Wrong or time up: -5 points</p>
+    </div></section>`;
+}
+function copyOnlineCode(code){
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>alert("Room code copied."));
+    else alert("Room code: "+code);
+}
+async function submitOnlineAnswer(){
+    const answer=document.getElementById("onlineAnswer")?.value.trim();
+    if(!answer){alert("Enter your answer first.");return;}
+    try{
+        const {data,error}=await supabaseClient.rpc("studyhub_submit_answer",{p_code:onlineCurrentCode,p_answer:answer});
+        if(error)throw error;
+        if(data?.correct===true)alert("Correct! +20 points");
+        else alert("Incorrect! -5 points");
+        await refreshOnlineMatch();
+    }catch(e){alert(e.message||"Could not submit your answer.");}
+}
+
+function showDuelSetup(){
+    if(duelTimer){clearInterval(duelTimer);duelTimer=null;}
+    duelDraft=null;
+    const app=document.getElementById('app');
+    app.innerHTML=`<section class="container"><div class="page"><span class="back" onclick="showHome()">← Back to StudyHub</span><h1>⚔️ 1V1 Question Battle</h1><p class="muted">Both players create the selected number of questions. Each player then answers the other player's questions. 1V1 does not affect RP, XP, rank, or level.</p>
+    <div class="versus-grid"><div><h3>Player 1</h3><input id="duelName1" type="text" value="Player 1" maxlength="18" placeholder="Player 1 name"></div><div><h3>Player 2</h3><input id="duelName2" type="text" value="Player 2" maxlength="18" placeholder="Player 2 name"></div></div>
+    <label>Time limit per question</label><select id="duelTime"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="25">25 seconds</option><option value="30">30 seconds</option></select>
+    <label>Questions each player creates</label><select id="duelQuestionCount"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="25">25 questions</option><option value="30">30 questions</option></select>
+    <p class="muted">Each player creates the selected number of questions. The match contains twice that number of turns.</p>
+    <button onclick="beginDuelCreation()">Create Questions</button></div></section>`;
+}
+function beginDuelCreation(){
+    const name1=document.getElementById('duelName1').value.trim()||'Player 1';
+    const name2=document.getElementById('duelName2').value.trim()||'Player 2';
+    const seconds=Number(document.getElementById('duelTime').value);
+    const questionCount=Number(document.getElementById('duelQuestionCount').value);
+    duelDraft={names:[name1,name2],seconds,questionCount,questions:[[],[]],creator:0};
+    renderDuelCreation();
+}
+function renderDuelCreation(){
+    const player=duelDraft.creator;
+    const count=duelDraft.questions[player].length;
+    const app=document.getElementById('app');
+    if(count>=duelDraft.questionCount){
+        if(player===0){duelDraft.creator=1;renderDuelCreation();return;}
+        startManualDuel();return;
+    }
+    app.innerHTML=`<section class="container"><div class="page"><h1>Question Creation</h1><div class="player-turn"><h2>${escapeHTML(duelDraft.names[player])}, create your question</h2><p>Question ${count+1} of ${duelDraft.questionCount}</p></div>
+    <label>Write your question</label><textarea id="manualDuelQuestion" placeholder="Type your question here..."></textarea>
+    <label>Correct answer</label><input id="manualDuelAnswer" type="text" placeholder="Type the exact correct answer">
+    <p class="muted">Keep your answer private. Your opponent will see the question, but not the answer.</p>
+    <button onclick="saveManualDuelQuestion()">Save Question ${count+1}</button></div></section>`;
+}
+function saveManualDuelQuestion(){
+    const q=document.getElementById('manualDuelQuestion').value.trim();
+    const a=document.getElementById('manualDuelAnswer').value.trim();
+    if(!q||!a){alert('Please enter both the question and its correct answer.');return;}
+    duelDraft.questions[duelDraft.creator].push({q,answer:a});
+    renderDuelCreation();
+}
+function startManualDuel(){
+    const rounds=[];
+    for(let i=0;i<duelDraft.questionCount;i++){
+        rounds.push({question:duelDraft.questions[1][i],answering:0,author:1});
+        rounds.push({question:duelDraft.questions[0][i],answering:1,author:0});
+    }
+    duelState={names:duelDraft.names,scores:[0,0],seconds:duelDraft.seconds,round:0,rounds:shuffle(rounds),questionCount:duelDraft.questionCount,timeLeft:duelDraft.seconds,answered:false};
+    duelDraft=null;
+    renderDuelTurn();
+}
+function renderDuelTurn(){
+    if(duelTimer){clearInterval(duelTimer);duelTimer=null;}
+    if(duelState.round>=duelState.rounds.length){showDuelResults();return;}
+    const turn=duelState.rounds[duelState.round];
+    const player=turn.answering,q=turn.question;
+    duelState.timeLeft=duelState.seconds;duelState.answered=false;
+    document.getElementById('app').innerHTML=`<section class="container"><div class="page"><div class="versus-grid"><div class="score-card"><h3>${escapeHTML(duelState.names[0])}</h3><h2>${duelState.scores[0]}</h2></div><div class="score-card"><h3>${escapeHTML(duelState.names[1])}</h3><h2>${duelState.scores[1]}</h2></div></div>
+    <div class="player-turn"><h2>Turn ${duelState.round+1} of ${duelState.rounds.length}</h2><h3>${escapeHTML(duelState.names[player])}, your turn to answer</h3><p class="muted">Question by ${escapeHTML(duelState.names[turn.author])}</p><p class="timer" id="duelClock">${duelState.timeLeft}s</p></div>
+    <div class="question"><h3>${escapeHTML(q.q)}</h3><label for="duelTypedAnswer">Your answer</label><input id="duelTypedAnswer" type="text" placeholder="Type your answer" autocomplete="off"><button onclick="submitTypedDuelAnswer()">Submit Answer</button></div><p class="muted">Correct answer: +1 point. Incorrect answer or timeout: 0 points.</p></div></section>`;
+    const field=document.getElementById('duelTypedAnswer');
+    field.addEventListener('keydown',e=>{if(e.key==='Enter')submitTypedDuelAnswer();});
+    duelTimer=setInterval(()=>{duelState.timeLeft--;const clock=document.getElementById('duelClock');if(clock)clock.textContent=duelState.timeLeft+'s';if(duelState.timeLeft<=0){clearInterval(duelTimer);duelTimer=null;finishTypedDuelAnswer('');}},1000);
+}
+function submitTypedDuelAnswer(){
+    if(!duelState||duelState.answered)return;
+    const field=document.getElementById('duelTypedAnswer');
+    finishTypedDuelAnswer(field?field.value.trim():'');
+}
+function finishTypedDuelAnswer(value){
+    if(!duelState||duelState.answered)return;
+    duelState.answered=true;
+    if(duelTimer){clearInterval(duelTimer);duelTimer=null;}
+    const turn=duelState.rounds[duelState.round];
+    const player=turn.answering;
+    const expected=turn.question.answer.trim();
+    const correct=value.trim().toLocaleLowerCase()===expected.toLocaleLowerCase();
+    if(correct)duelState.scores[player]++;
+    const app=document.getElementById('app');
+    app.innerHTML=`<section class="container"><div class="page"><h2>${correct?'Correct! +1 point':(value?'Incorrect answer':'Time is up!')}</h2><p>Your answer: <b>${escapeHTML(value||'No answer')}</b></p><p>Correct answer: <b>${escapeHTML(expected)}</b></p><div class="versus-grid"><div class="score-card"><h3>${escapeHTML(duelState.names[0])}</h3><h2>${duelState.scores[0]}</h2></div><div class="score-card"><h3>${escapeHTML(duelState.names[1])}</h3><h2>${duelState.scores[1]}</h2></div></div><button onclick="nextDuelTurn()">Next Turn</button></div></section>`;
+}
+function nextDuelTurn(){duelState.round++;renderDuelTurn();}
+function showDuelResults(){
+    const [a,b]=duelState.scores;
+    const winner=a===b?'It is a tie!':`${escapeHTML(duelState.names[a>b?0:1])} wins!`;
+    document.getElementById('app').innerHTML=`<section class="container"><div class="page"><h1>🏁 Match Complete!</h1><h2>${winner}</h2><div class="versus-grid"><div class="score-card"><h3>${escapeHTML(duelState.names[0])}</h3><h1>${a}</h1></div><div class="score-card"><h3>${escapeHTML(duelState.names[1])}</h3><h1>${b}</h1></div></div><button onclick="showDuelSetup()">Play Again</button><button class="secondary" onclick="showHome()">Home</button></div></section>`;
+}
+
+// Supabase connection and account authentication
+const SUPABASE_URL = "https://pqeytwtthqnrnuvwlaus.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_gOwQGxK0sBHVcmh0-MdJcg_BRqLcqKa";
+
+/*
+  STUDYHUB EMAIL CONFIRMATION REDIRECT
+
+  For VS Code Live Server, keep this as it is and add the matching URL
+  to Supabase Authentication > URL Configuration > Redirect URLs.
+
+  If you later host StudyHub online, replace the value below with your
+  actual website address, for example:
+  const STUDYHUB_REDIRECT_URL = "https://your-studyhub-site.netlify.app/";
+
+  Do not use localhost or 127.0.0.1 for a website hosted online.
+*/
+const STUDYHUB_REDIRECT_URL = window.location.origin + window.location.pathname;
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY,
+    {
+        auth: {
+            flowType: "pkce",
+            autoRefreshToken: true,
+            persistSession: true,
+            detectSessionInUrl: true
+        }
+    }
+);
+let currentUser = null;
+
+function renderAuth(message="") {
+    document.getElementById("siteHeader").hidden = true;
+    document.getElementById("siteFooter").hidden = true;
+    document.body.classList.add("auth-only");
+    document.getElementById("app").innerHTML = `<section class="auth-wrap"><div class="auth-card"><div class="logo">StudyHub<span style="color:#17233b">.</span></div><h1>Connecting to StudyHub</h1><p>${escapeHTML(message || 'Creating your private guest session. No username, email, or password is needed.')}</p><div class="auth-actions"><button onclick="initializeStudyHubAuth(true)">Try Again</button></div></div></section>`;
+}
+async function enterStudyHub() {
+    if (!currentUser) return;
+    document.getElementById("siteHeader").hidden = false;
+    document.getElementById("siteFooter").hidden = false;
+    document.body.classList.remove("auth-only");
+    try {
+      const { data, error } = await supabaseClient.from("profiles").select("username, display_name").eq("id", currentUser.id).maybeSingle();
+      if (error) throw error;
+      const cloudName = data?.username || data?.display_name;
+      if (cloudName && (!profile.username || profile.username === "Student")) profile.username = cloudName;
+      else if (currentUser.user_metadata?.display_name && (!profile.username || profile.username === "Student")) profile.username = currentUser.user_metadata.display_name;
+      saveProfile();
+    } catch (error) { console.error("Profile lookup failed:", error.message); }
+    showHome();
+}
+async function signOutStudyHub() {
+    alert('StudyHub uses an automatic guest session. You do not need to sign out to use the website.');
+}
+async function initializeStudyHubAuth(forceNew=false) {
+    renderAuth('Connecting to StudyHub...');
+    try {
+      let {data,error}=await supabaseClient.auth.getSession();
+      if(error)throw error;
+      currentUser=(!forceNew?data.session?.user:null)||null;
+      if(!currentUser){
+        const result=await supabaseClient.auth.signInAnonymously();
+        if(result.error)throw result.error;
+        currentUser=result.data.user;
+      }
+      if(!currentUser)throw new Error('Could not create a guest session.');
+      await enterStudyHub();
+      supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;if(event==='SIGNED_OUT')initializeStudyHubAuth();});
+    }catch(error){console.error('StudyHub guest connection error:',error);renderAuth(error.message||'Could not connect. Check your internet and try again.');}
+}
+
+loadData();
+loadProfile();
+initializeStudyHubAuth();
+</script>
+
+</body>
+</html>
